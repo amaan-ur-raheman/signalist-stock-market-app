@@ -10,8 +10,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { Loader2, TrendingUp } from "lucide-react";
 import Link from "next/link";
-import { searchStocks } from "../lib/actions/finhub.actions";
+import { searchStocks } from "@/lib/actions/finhub.actions";
 import { useDebounce } from "@/hooks/useDebounce";
+import WatchListButton from "./WatchListButton";
 
 export default function SearchCommand({
     renderAs = "button",
@@ -64,6 +65,18 @@ export default function SearchCommand({
         setStocks(initialStocks);
     };
 
+    // Handle watchlist changes status change
+    const handleWatchlistChange = async (symbol: string, isAdded: boolean) => {
+        // Update current stocks
+        setStocks(
+            initialStocks?.map((stock) =>
+                stock.symbol === symbol
+                    ? { ...stock, isInWatchlist: isAdded }
+                    : stock,
+            ) || [],
+        );
+    };
+
     return (
         <>
             {renderAs === "text" ? (
@@ -113,7 +126,7 @@ export default function SearchCommand({
                                     <Link
                                         href={`/stocks/${stock.symbol}`}
                                         onClick={handleSelectStock}
-                                        className="search-item-link"
+                                        className="search-item-link "
                                     >
                                         <TrendingUp className="h-4 w-4 text-gray-500" />
                                         <div className="flex-1">
@@ -125,7 +138,15 @@ export default function SearchCommand({
                                                 {stock.exchange} | {stock.type}
                                             </div>
                                         </div>
-                                        {/*<Star />*/}
+                                        <WatchListButton
+                                            symbol={stock.symbol}
+                                            company={stock.name}
+                                            isInWatchlist={stock.isInWatchlist}
+                                            onWatchlistChange={
+                                                handleWatchlistChange
+                                            }
+                                            type="icon"
+                                        />
                                     </Link>
                                 </li>
                             ))}
