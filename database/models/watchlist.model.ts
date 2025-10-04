@@ -21,5 +21,5 @@ const WatchListSchema = new Schema<WatchListItem>(
 WatchListSchema.index({ userId: 1, symbol: 1 }, { unique: true });
 
 export const WatchList: Model<WatchListItem> =
-    (models?.Watchlist as Model<WatchListItem>) ||
+    (models?.WatchList as Model<WatchListItem>) ||
     model<WatchListItem>("WatchList", WatchListSchema);
